@@ -1,0 +1,15 @@
+[profile.default]
+src = "src"
+out = "out"
+test = "test"
+libs = []
+solc_version = "0.8.28"
+# Atveno's EVM has no PUSH0 (Shanghai), so compile for london
+evm_version = "london"
+
+[lint]
+exclude_lints = ["screaming-snake-case-immutable"]
+
+[rpc_endpoints]
+# Read from .env. Use the compat endpoint: forge and cast need the block `difficulty` field it adds.
+atveno = "${ATVENO_RPC_URL}"

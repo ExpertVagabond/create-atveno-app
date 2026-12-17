@@ -1,0 +1,34 @@
+# create-atveno-app
+
+Start an Atveno Testnet project that works on day one with the tools developers already use: Foundry, viem, ethers v6, and the Atveno MCP server for Claude.
+
+```bash
+npx create-atveno-app my-app --rpc <compat endpoint URL>
+cd my-app && npm install
+npm run wallet && npm run check && npm run deploy
+```
+
+## The three parts
+
+| Folder | What it is |
+|---|---|
+| `worker/` | **Compat endpoint**: a Cloudflare Worker that forwards JSON-RPC to `https://rpc-testnet.atveno.ai` and adds the block fields Atveno leaves out (`difficulty`, read with the DIFFICULTY opcode; zeroed `nonce`, `mixHash`). Without them ethers v6 and Foundry can't read blocks. Fields Atveno returns itself always win. |
+| `template/` | **Starter project**: HelloAtveno + test, foundry.toml for london (no PUSH0), viem chain definition, scripts (`wallet`, `check`, `deploy`, `hello`), `.mcp.json` for the `atveno` MCP server, and a CLAUDE.md with the chain facts. |
+| `bin/` | **`create-atveno-app`**: copies the template, names it and writes the RPC URL into `.env`, `.env.example` and `.mcp.json`. |
+
+## Verified 2026-12-17 (Worker running locally under `wrangler dev`)
+
+- Atveno's RPC directly: ethers `getBlock` fails (`value.difficulty` null), `cast age` fails (`missing field difficulty`).
+- Through the Worker: ethers reads blocks, `cast block`/`cast age` work, the MCP server's `get_block` works.
+- `forge test`: 2/2 pass. `npm run deploy` deployed HelloAtveno at `0xbf8d570fcdb42df058ed319f1a3b19e10b79fb83` (block 210203).
+  `npm run hello` set the message with ethers v6 automatic fees (tx `0x41f643fb…b621`, block 210206, status 1), confirmed with `cast call` against Atveno's own RPC.
+
+## Run the Worker
+
+```bash
+cd worker
+wrangler dev --ip 127.0.0.1 --port 8787     # local, free
+wrangler deploy                             # public URL: https://atveno-rpc.<account>.workers.dev
+```
+
+After deploying, set `DEFAULT_RPC` in `bin/create-atveno-app.mjs` to the Worker URL so new projects need no `--rpc`.

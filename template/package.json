@@ -1,0 +1,19 @@
+{
+  "name": "__APP_NAME__",
+  "private": true,
+  "type": "module",
+  "description": "Atveno Testnet starter: Foundry + viem + ethers, with the Atveno MCP server for Claude",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "wallet": "node --env-file-if-exists=.env scripts/wallet.mjs",
+    "check": "node --env-file-if-exists=.env scripts/check.mjs",
+    "build": "forge build",
+    "test": "forge test",
+    "deploy": "forge build && node --env-file-if-exists=.env scripts/deploy.mjs",
+    "hello": "node --env-file-if-exists=.env scripts/hello.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "viem": "^2.58.10"
+  }
+}

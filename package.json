@@ -1,0 +1,12 @@
+{
+  "name": "create-atveno-app",
+  "version": "0.1.0",
+  "description": "Start an Atveno Testnet project: Foundry, viem, ethers v6 and the Atveno MCP server, working on day one",
+  "type": "module",
+  "bin": { "create-atveno-app": "bin/create-atveno-app.mjs" },
+  "files": ["bin", "template"],
+  "engines": { "node": ">=22.9" },
+  "keywords": ["atveno", "evm", "foundry", "viem", "ethers", "mcp", "starter"],
+  "license": "MIT",
+  "author": "Matthew Karsten"
+}

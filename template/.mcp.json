@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "atveno": {
+      "command": "npx",
+      "args": ["-y", "@purplesquirrel/atveno-mcp"],
+      "env": {
+        "ATVENO_RPC_URL": "__ATVENO_RPC__",
+        "ATVENO_PRIVATE_KEY": "${ATVENO_PRIVATE_KEY:-}"
+      }
+    }
+  }
+}
