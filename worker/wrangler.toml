@@ -1,5 +1,6 @@
 name = "atveno-rpc"
 main = "src/index.js"
+account_id = "7c5d21f0b32b4bbe0b68e90fc75c327e"
 compatibility_date = "2026-10-01"
 workers_dev = true
 

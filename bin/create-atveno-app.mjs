@@ -5,9 +5,8 @@ import { cpSync, existsSync, readdirSync, readFileSync, renameSync, writeFileSyn
 import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The compat endpoint new projects point at. Until the Worker is deployed this is the official RPC,
-// which viem handles; pass --rpc <compat url> (or set ATVENO_RPC_URL) for ethers and Foundry.
-const DEFAULT_RPC = 'https://rpc-testnet.atveno.ai';
+// The compat endpoint new projects point at (worker/, deployed). Override with --rpc or ATVENO_RPC_URL.
+const DEFAULT_RPC = 'https://atveno-rpc.purplesquirrelnetworks.workers.dev';
 const TEMPLATE = fileURLToPath(new URL('../template', import.meta.url));
 const TEXT_FILES = ['package.json', 'README.md', '.env.example', '.mcp.json'];
 

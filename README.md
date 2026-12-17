@@ -3,7 +3,7 @@
 Start an Atveno Testnet project that works on day one with the tools developers already use: Foundry, viem, ethers v6, and the Atveno MCP server for Claude.
 
 ```bash
-npx create-atveno-app my-app --rpc <compat endpoint URL>
+npx create-atveno-app my-app        # uses https://atveno-rpc.purplesquirrelnetworks.workers.dev
 cd my-app && npm install
 npm run wallet && npm run check && npm run deploy
 ```
@@ -23,12 +23,17 @@ npm run wallet && npm run check && npm run deploy
 - `forge test`: 2/2 pass. `npm run deploy` deployed HelloAtveno at `0xbf8d570fcdb42df058ed319f1a3b19e10b79fb83` (block 210203).
   `npm run hello` set the message with ethers v6 automatic fees (tx `0x41f643fb…b621`, block 210206, status 1), confirmed with `cast call` against Atveno's own RPC.
 
+Live Worker, 2026-12-17 (version `9cb40550`): ethers reads blocks (3/3), batches 30/30, and `npm run hello`
+wrote through it (tx `0x3b7b65bd…1eb20`, block 210427, status 1; message read back from Atveno's own RPC).
+
 ## Run the Worker
+
+Live at **https://atveno-rpc.purplesquirrelnetworks.workers.dev** (free tier, account pinned in `wrangler.toml`).
 
 ```bash
 cd worker
-wrangler dev --ip 127.0.0.1 --port 8787     # local, free
-wrangler deploy                             # public URL: https://atveno-rpc.<account>.workers.dev
+wrangler dev --ip 127.0.0.1 --port 8787     # local
+wrangler deploy                             # redeploy the live one
 ```
 
-After deploying, set `DEFAULT_RPC` in `bin/create-atveno-app.mjs` to the Worker URL so new projects need no `--rpc`.
+Right after a first deploy, a few requests can return Cloudflare `1042`/`1104` while the workers.dev route spreads; it settled within a minute.
