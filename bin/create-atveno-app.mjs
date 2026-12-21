@@ -5,8 +5,9 @@ import { cpSync, existsSync, readdirSync, readFileSync, renameSync, writeFileSyn
 import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The compat endpoint new projects point at (worker/, deployed). Override with --rpc or ATVENO_RPC_URL.
-const DEFAULT_RPC = 'https://atveno-rpc.purplesquirrelnetworks.workers.dev';
+// Atveno's official RPC. Since 2026-12-21 it returns difficulty/nonce/mixHash itself, so ethers v6 and Foundry
+// work against it directly. Override with --rpc or ATVENO_RPC_URL (for example the optional worker/ endpoint).
+const DEFAULT_RPC = 'https://rpc-testnet.atveno.ai';
 const TEMPLATE = fileURLToPath(new URL('../template', import.meta.url));
 const TEXT_FILES = ['package.json', 'README.md', '.env.example', '.mcp.json'];
 

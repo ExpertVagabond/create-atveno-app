@@ -33,13 +33,15 @@ To let Claude send transactions too, start it with the testnet key exported:
 export $(grep ATVENO_PRIVATE_KEY .env) && claude
 ```
 
-## Why the compat endpoint
+## RPC
 
-Atveno's block JSON leaves out `difficulty`, `nonce` and `mixHash`. viem and web3.py don't mind, but ethers v6
-(`getBlock`, `getFeeData`, automatic fees) and Foundry (`cast block`, `cast age`) fail without them.
-`ATVENO_RPC_URL` points at an endpoint that forwards to `https://rpc-testnet.atveno.ai` and fills those fields in:
-the real `difficulty` (read with the DIFFICULTY opcode at that block) and zeroed `nonce`/`mixHash`.
-Once Atveno's RPC returns the fields itself, point `ATVENO_RPC_URL` straight at it; nothing else changes.
+`ATVENO_RPC_URL` is Atveno's official RPC, `https://rpc-testnet.atveno.ai`. Since 2026-12-21 its blocks carry
+`difficulty`, `nonce` and `mixHash`, so viem, ethers v6 (automatic fees included), forge and cast all work against it
+directly. Until then ethers and Foundry needed a compat endpoint that filled those fields in; if `npm run check`
+ever reports that ethers can't read blocks, point `ATVENO_RPC_URL` at
+`https://atveno-rpc.purplesquirrelnetworks.workers.dev`, which adds them only when they are missing.
+
+Limits measured 2026-12-21: JSON-RPC batches up to 20 calls; `eth_getLogs` up to 9,999 blocks and 20,000 results per query.
 
 ## Chain
 

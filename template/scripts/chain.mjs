@@ -1,5 +1,5 @@
-// Atveno Testnet for viem and ethers. ATVENO_RPC_URL comes from .env; it should be the compat endpoint
-// (it adds the block `difficulty` field ethers and Foundry need). viem also works against the official RPC.
+// Atveno Testnet for viem and ethers. ATVENO_RPC_URL comes from .env and defaults to the official RPC,
+// which ethers v6, viem and Foundry all read directly.
 import { defineChain } from 'viem';
 
 export const RPC_URL = process.env.ATVENO_RPC_URL || 'https://rpc-testnet.atveno.ai';

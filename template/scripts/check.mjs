@@ -25,6 +25,6 @@ try {
   console.log(`ethers   : OK, reads blocks (difficulty ${block.difficulty})`);
 } catch (e) {
   console.log(`ethers   : FAILS on this RPC (${e.shortMessage ?? e.message.split('\n')[0]})`);
-  console.log('           Point ATVENO_RPC_URL at the compat endpoint so ethers, forge and cast work.');
+  console.log('           If blocks lack `difficulty`, try ATVENO_RPC_URL=https://atveno-rpc.purplesquirrelnetworks.workers.dev');
   process.exitCode = 1;
 }

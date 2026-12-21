@@ -1,5 +1,5 @@
 // Reads the deployed HelloAtveno message with ethers v6, or sets a new one: npm run hello -- "new message".
-// ethers fills in fees itself here (getFeeData), which only works through the compat endpoint.
+// ethers fills in fees itself here (getFeeData), straight from Atveno's RPC.
 import { readFileSync } from 'node:fs';
 import { Contract, JsonRpcProvider, Wallet } from 'ethers';
 import { RPC_URL, atvenoTestnet, privateKey } from './chain.mjs';
