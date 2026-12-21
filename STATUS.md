@@ -9,7 +9,7 @@
 - Worker, template and `create-atveno-app` CLI built and tested (see README "Verified").
 - Worker DEPLOYED: https://atveno-rpc.purplesquirrelnetworks.workers.dev (version 9cb40550), verified with
   ethers, cast, batches and a live write. `DEFAULT_RPC` now points at it.
-- Local git commits only. Not pushed to GitHub, not published to npm.
+- Pushed 2026-12-21 to github.com/ExpertVagabond/create-atveno-app (public). Not yet on npm.
 
 ## Next (each needs Matthew's go-ahead)
 1. Decide whether the public endpoint needs limits beyond the 256 KB body cap and Atveno's own 20-call batch limit.
