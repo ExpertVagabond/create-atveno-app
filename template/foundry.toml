@@ -11,5 +11,5 @@ evm_version = "london"
 exclude_lints = ["screaming-snake-case-immutable"]
 
 [rpc_endpoints]
-# Read from .env. Use the compat endpoint: forge and cast need the block `difficulty` field it adds.
+# Read from .env. Atveno's official RPC works directly with forge and cast.
 atveno = "${ATVENO_RPC_URL}"

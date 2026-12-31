@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { atvenoTestnet, privateKey } from './chain.mjs';
+import { atvenoTestnet, EXPLORER_URL, privateKey } from './chain.mjs';
 
 const artifact = JSON.parse(readFileSync('out/HelloAtveno.sol/HelloAtveno.json', 'utf8'));
 const account = privateKeyToAccount(privateKey());
@@ -19,3 +19,4 @@ if (receipt.status !== 'success') throw new Error(`deploy reverted in block ${re
 const deployment = { contract: 'HelloAtveno', address: receipt.contractAddress, tx: hash, block: Number(receipt.blockNumber), chainId: atvenoTestnet.id };
 writeFileSync('deployments.json', `${JSON.stringify(deployment, null, 2)}\n`);
 console.log(`address  : ${receipt.contractAddress} (block ${receipt.blockNumber}, saved to deployments.json)`);
+console.log(`explorer : ${EXPLORER_URL}/address/${receipt.contractAddress}`);

@@ -1,6 +1,6 @@
 # create-atveno-app
 
-Start an Atveno Testnet project that works on day one with the tools developers already use: Foundry, viem, ethers v6, and the Atveno MCP server for Claude.
+Start an Atveno Testnet project that works on day one with the tools developers already use: Foundry, viem, ethers v6, and a community Atveno MCP server for Claude.
 
 ```bash
 npx create-atveno-app my-app        # uses https://rpc-testnet.atveno.ai
